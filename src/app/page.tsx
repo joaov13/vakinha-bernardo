@@ -1,95 +1,85 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
 
-export default function Home() {
+import { useEffect, useState } from "react";
+import toast, { Toaster } from "react-hot-toast";
+
+type VaultData = {
+  arrecadado: number;
+  meta: number;
+  pix: string;
+};
+
+export default function HomePage() {
+  const [data, setData] = useState<VaultData | null>(null);
+
+  useEffect(() => {
+    fetch("/api/vault")
+      .then(res => res.json())
+      .then(setData);
+  }, []);
+
+  if (!data) return <div className="container"><p>Carregando...</p></div>;
+
+  const percentual = ((data.arrecadado / data.meta) * 100).toFixed(1);
+
+  const handleCopyPix = () => {
+    navigator.clipboard.writeText(data.pix);
+    toast.success("Pix copiado!");
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="container">
+      <Toaster position="top-center" reverseOrder={false} />
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      {/* Título */}
+      <h1>Vakinha do Bernardo</h1>
+
+      {/* Texto Bernardo */}
+{/* Texto Bernardo com fundo verde */}
+<p className="bernardo-text">
+  Bernardo precisa juntar dinheiro para competir!
+</p>
+
+{/* Colunas Meta / Arrecadado */}
+<div className="row">
+  <div className="column">
+    <p className="bold">Meta</p>
+    <p className="value-large">R$ {data.meta}</p>
+  </div>
+  <div className="column">
+    <p className="bold">Arrecadado</p>
+    <p className="value-large">R$ {data.arrecadado}</p>
+  </div>
+</div>
+
+      {/* Barra de progresso e % */}
+      <progress value={data.arrecadado} max={data.meta}></progress>
+      <p>{percentual}%</p>
+
+     {/* Pix */}
+<div className="card">
+  <p className="bold">Pix</p>
+  <p>Você pode copiar o Pix e enviar o valor para ajudar.</p>
+  <p className="pix-value">{data.pix}</p>
+  <button onClick={handleCopyPix}>Copiar Pix</button>
+</div>
+
+      {/* QR Code */}
+      <div className="card">
+        <p className="bold">QR Code</p>
+        <p>Você pode ler o QR Code com seu celular para pagar rapidamente.</p>
+        <img src="/qr_code_be.png" alt="QR Code" />
+      </div>
+
+      {/* Instagram */}
+      <p>Siga o Instagram para acompanhar melhor o progresso de Bernardo:</p>
+      <a
+        href="https://www.instagram.com/p/DOJxZuGAUNK/?igsh=MnlieDhpNGlnNTVh"
+        target="_blank"
+        className="instagram-btn"
+      >
+        Instagram
+      </a>
     </div>
   );
 }

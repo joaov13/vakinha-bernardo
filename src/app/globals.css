@@ -1,42 +1,170 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
+/* Reset básico */
 * {
-  box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-a {
-  color: inherit;
+html, body {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  min-height: 100%;
+  line-height: 1.5;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, #d2f8d2, #a6ffb0);
+  padding: 1rem;
+}
+
+.container {
+  width: 90%;
+  max-width: 500px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 2rem 2rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Cabeçalhos e textos */
+h1 {
+  font-weight: 900;
+  font-size: 2.5rem;
+  color: #111111;
+  margin-bottom: 1.5rem;
+}
+
+/* Texto Bernardo */
+.bernardo-text {
+  background-color: #A6FF00; /* igual ao botão Pix */
+  color: #111;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+/* Labels / Títulos dos inputs */
+label, .card p.bold {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #111;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* Valores grandes */
+.value-large {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #00a600; /* verde */
+}
+
+/* Barra de progresso */
+progress {
+  width: 100%;
+  height: 24px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+progress::-webkit-progress-bar { background-color: #e5e5e5; }
+progress::-webkit-progress-value { background-color: #A6FF00; }
+progress::-moz-progress-bar { background-color: #A6FF00; }
+
+/* Cards */
+.card {
+  background-color: #fefefe;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  font-size: 1.1rem;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus {
+  border-color: #A6FF00;
+  box-shadow: 0 0 8px rgba(166, 255, 0, 0.5);
+  outline: none;
+}
+
+/* Valor do Pix */
+.pix-value {
+  font-weight: 700;
+  font-size: 1.1rem;
+  word-break: break-all;
+}
+
+/* Botões */
+button {
+  cursor: pointer;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  background-color: #A6FF00;
+  color: #111;
+  font-size: 1.1rem;
+  transition: transform 0.1s ease;
+  margin-top: 0.5rem;
+}
+button:hover { transform: scale(1.05); }
+
+/* Imagem QR Code */
+img {
+  max-width: 70%;
+  height: auto;
+  border: 2px solid #111;
+  border-radius: 10px;
+  margin-top: 1rem;
+}
+
+/* Instagram */
+.instagram-btn {
+  display: inline-block;
+  margin-top: 1rem;
+  background-color: #E1306C;
+  color: #fff;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
   text-decoration: none;
+  transition: transform 0.1s ease;
+}
+.instagram-btn:hover { transform: scale(1.05); }
+
+/* Colunas Meta / Arrecadado */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+.column {
+  flex: 0 0 48%;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 2rem; }
+  .value-large { font-size: 1.6rem; }
+  progress { height: 20px; }
+  button { font-size: 1rem; padding: 0.5rem 1rem; }
+  input { font-size: 1rem; padding: 0.6rem 0.8rem; }
+  .row { flex-direction: column; }
+  .column { flex: 100%; margin-bottom: 0.5rem; }
 }
